@@ -6,7 +6,7 @@ const app = express();
 const PORT = 3000;
 
 mongoose.connect(
-    "mongodb+srv://MartinAdmin:N3Gjd272vgWEYeLR@cluster0.wwchigg.mongodb.net/contactFormDB?retryWrites=true&w=majority"
+    "mongodb+srv://martinadmin:N3Gjd272vgWEYeLR@cluster0.wwchigg.mongodb.net/contactFormDB?retryWrites=true&w=majority"
 )
 .then(() => {
 
