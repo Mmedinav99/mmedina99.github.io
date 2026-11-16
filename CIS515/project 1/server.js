@@ -1,7 +1,26 @@
 const express = require("express");
+const mongoose = require("mongoose");
+const Message = require("./models/message");
 
 const app = express();
 const PORT = 3000;
+
+mongoose.connect(
+    "mongodb+srv://MartinAdmin:N3Gjd272vgWEYeLR@cluster0.wwchigg.mongodb.net/contactFormDB?retryWrites=true&w=majority"
+)
+.then(() => {
+
+    console.log("✅ Connected to MongoDB");
+
+})
+.catch((err) => {
+
+    console.log(
+        "❌ Database connection error:",
+        err
+    );
+
+});
 
 app.set("view engine", "ejs");
 
@@ -28,27 +47,54 @@ app.get("/homework", (req, res) => {
     res.render("homework");
 });
 
-app.post("/contact", (req, res) => {
+app.post("/contact", async (req, res) => {
 
-    const {
-        name,
-        email,
-        subject,
-        message
-    } = req.body;
+    try {
 
-    console.log("===== CONTACT FORM SUBMISSION =====");
-    console.log("Name:", name);
-    console.log("Email:", email);
-    console.log("Subject:", subject);
-    console.log("Message:", message);
+        const {
+            name,
+            email,
+            subject,
+            message
+        } = req.body;
 
-    res.render("thanks", {
-        name,
-        email,
-        subject,
-        message
-    });
+        const newMessage = new Message({
+
+            name,
+            email,
+            subject,
+            message
+
+        });
+
+        await newMessage.save();
+
+        console.log(
+            "✅ New message saved to database"
+        );
+
+        res.render("thanks", {
+
+            name,
+            email,
+            subject,
+            message
+
+        });
+
+    }
+    catch (error) {
+
+        console.error(
+            "❌ Error saving message:",
+            error
+        );
+
+        res.status(500).send(
+            "Error saving your message."
+        );
+
+    }
 
 });
 
