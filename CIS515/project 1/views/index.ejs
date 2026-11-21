@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -18,6 +19,7 @@
           rel="stylesheet">
 
     <link rel="stylesheet" href="/styles/styles.css">
+
 </head>
 
 <body>
@@ -65,7 +67,9 @@
                         <a class="nav-link active"
                            aria-current="page"
                            href="/">
+
                             Home
+
                         </a>
 
                     </li>
@@ -74,7 +78,9 @@
 
                         <a class="nav-link"
                            href="/project">
+
                             Page 1: Project
+
                         </a>
 
                     </li>
@@ -83,7 +89,9 @@
 
                         <a class="nav-link"
                            href="/mobile">
+
                             Page 2: Mobile
+
                         </a>
 
                     </li>
@@ -92,7 +100,53 @@
 
                         <a class="nav-link"
                            href="/contact">
+
                             Contact
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="/register">
+
+                            Register
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="/login">
+
+                            Login
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="/dashboard">
+
+                            Dashboard
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="/logout">
+
+                            Logout
+
                         </a>
 
                     </li>
@@ -107,12 +161,26 @@
 
     <main class="content-panel">
 
+        <% if (message && message.trim() !== "") { %>
+
+        <div class="alert alert-success mb-4">
+
+            <%= message %>
+
+        </div>
+
+        <% } %>
+
         <h1>
+
             Don't Get Lost Searching for a Job—Job Application Tracker
+
         </h1>
 
         <h2 class="text-center mb-4">
+
             Martin Medina
+
         </h2>
 
         <section class="project-introduction">
@@ -120,37 +188,45 @@
             <h2>Project Overview</h2>
 
             <p class="bio">
+
                 Looking for a job can mean keeping track of many companies,
                 positions, job postings, applications, interviews, salary
                 details, requirements, and follow-up dates. When this
                 information is spread across job websites, emails, documents,
                 and notes, it can be difficult to remember where an application
                 was submitted or what stage of the hiring process it has reached.
+
             </p>
 
             <p class="bio">
+
                 The Job Application Tracker is a full-stack web development
                 project designed to help job seekers organize this information
                 in one place. The planned application will allow users to record
                 company names, positions, application statuses, interview
                 details, salary information, job posting links, requirements,
                 and personal notes.
+
             </p>
 
             <p class="bio">
+
                 The project also includes an honors extension titled
                 "From Web to Mobile: Enhancing a Full-Stack Job Application
                 Tracker for Smartphone Users." This extension explores how
                 mobile-first design and responsive development can make the
                 tracker easier to use on smartphones.
+
             </p>
 
             <p class="bio">
+
                 The honors work will focus on mobile-friendly navigation,
                 readable layouts, touch-friendly controls, simplified forms,
                 and useful features for people managing their job searches
                 from their phones. Responsive testing and user feedback will
                 help identify areas that need improvement.
+
             </p>
 
         </section>
@@ -173,17 +249,23 @@
 
                 <a class="btn btn-primary project-button"
                    href="/project">
+
                     Page 1: Project Details
+
                 </a>
 
                 <a class="btn btn-primary project-button"
                    href="/mobile">
+
                     Page 2: Mobile Honors Project
+
                 </a>
 
                 <a class="btn btn-outline-info project-button"
                    href="/contact">
+
                     Contact Me
+
                 </a>
 
             </div>

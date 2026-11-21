@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Martin Medina</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="/styles/styles.css">
+
+</head>
+
+<body>
+
+<div class="banner">
+
+    <div class="banner-image">
+
+        <img src="/images/banner.jpg"
+             alt="Job Application Tracker project banner">
+
+    </div>
+
+</div>
+
+<div class="container-fluid container-md px-3 px-md-4">
+
+    <nav class="navbar navbar-expand-lg navbar-dark site-navbar rounded-bottom mb-4">
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="/">
+                Martin Medina
+            </a>
+
+            <div class="collapse navbar-collapse">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/project">Project</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/mobile">Mobile</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact">Contact</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active"
+                           href="/register">
+
+                            Register
+
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="/login">
+
+                            Login
+
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <main class="content-panel">
+
+        <h1>Create an Account</h1>
+
+        <% if (message && message !== "") { %>
+
+        <div class="alert alert-info">
+
+            <%= message %>
+
+        </div>
+
+        <% } %>
+
+        <form action="/register"
+              method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Username
+
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Password
+
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <button
+                class="btn btn-primary project-button"
+                type="submit">
+
+                Register
+
+            </button>
+
+        </form>
+
+    </main>
+
+    <footer id="site-footer">
+
+        <p>
+            &copy; 2026 Martin Medina | CIS-515 | All Rights Reserved
+        </p>
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Martin Medina</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="/styles/styles.css">
+
+</head>
+
+<body>
+
+<div class="banner">
+
+    <div class="banner-image">
+
+        <img src="/images/banner.jpg"
+             alt="Job Application Tracker project banner">
+
+    </div>
+
+</div>
+
+<div class="container-fluid container-md px-3 px-md-4">
+
+    <nav class="navbar navbar-expand-lg navbar-dark site-navbar rounded-bottom mb-4">
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand"
+               href="/">
+
+                Martin Medina
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <main class="content-panel">
+
+        <h1>User Dashboard</h1>
+
+        <h3>
+
+            Welcome to your dashboard,
+            <%= username %>
+
+        </h3>
+
+        <p class="bio">
+
+            You are successfully authenticated and can access
+            protected content within the Job Application Tracker.
+
+        </p>
+
+        <div class="mt-4">
+
+            <a href="/logout"
+               class="btn btn-danger">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer id="site-footer">
+
+        <p>
+            &copy; 2026 Martin Medina | CIS-515 | All Rights Reserved
+        </p>
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>
