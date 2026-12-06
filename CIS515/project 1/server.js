@@ -4,6 +4,8 @@ const mongoose = require("mongoose");
 const Message = require("./models/message");
 const User = require("./models/user");
 
+const Application = require("./models/application");
+
 const session = require("express-session");
 const bcrypt = require("bcryptjs");
 
@@ -152,8 +154,11 @@ app.post("/register", async (req, res) => {
             username
         );
 
-        res.redirect(
-            "/login?message=Registration successful! Please log in."
+        res.render(
+            "register-success",
+            {
+                username
+            }
         );
 
     }
@@ -241,7 +246,10 @@ app.post("/login", async (req, res) => {
 //
 // DASHBOARD
 //
-app.get("/dashboard", (req, res) => {
+app.get(
+"/dashboard",
+
+async (req, res) => {
 
     if (!req.session.user) {
 
@@ -251,16 +259,109 @@ app.get("/dashboard", (req, res) => {
 
     }
 
+    const totalApplications =
+        await Application.countDocuments({
+
+            userId:
+                req.session.user.id
+
+        });
+    const applied =
+        await Application.countDocuments({
+
+            userId:
+                req.session.user.id,
+
+            status:
+                "Applied"
+
+        });    
+
+    const interviewing =
+        await Application.countDocuments({
+
+            userId:
+                req.session.user.id,
+
+            status:
+                "Interviewing"
+
+        });
+
+    const offers =
+        await Application.countDocuments({
+
+            userId:
+                req.session.user.id,
+
+            status:
+                "Offer"
+
+        });
+
+    const rejected =
+        await Application.countDocuments({
+
+            userId:
+                req.session.user.id,
+
+            status:
+                "Rejected"
+
+        });
+        const interviews =
+        await Application.find({
+
+            userId:
+                req.session.user.id,
+
+            interviewDate: {
+                $ne: null
+        }
+
+        });
+
+        const recentApplications =
+        await Application.find({
+
+            userId:
+                req.session.user.id
+
+        })
+        .sort({
+            dateApplied: -1
+        })
+
+        .limit(5);  
+
+          
+
     res.render(
         "dashboard",
         {
-            username:
-                req.session.user.username
+
+        username:
+        req.session.user.username,
+
+        totalApplications,
+
+        applied,
+
+        interviewing,
+
+        offers,
+
+        rejected,
+
+        interviews,
+
+        recentApplications
+
         }
+
     );
 
-});
-
+    });
 //
 // LOGOUT
 //
@@ -273,6 +374,252 @@ app.get("/logout", (req, res) => {
         );
 
     });
+
+});
+
+//
+// ADD APPLICATION PAGE
+//
+app.get("/add-application", (req, res) => {
+
+    if (!req.session.user) {
+
+        return res.redirect(
+            "/login?message=Please login first."
+        );
+
+    }
+
+    res.render("add-application");
+
+});
+
+//
+// SAVE APPLICATION
+//
+app.post("/add-application", async (req, res) => {
+
+    try {
+
+        const newApplication =
+            new Application({
+
+                userId: req.session.user.id,
+
+                company: req.body.company,
+
+                title: req.body.title,
+
+                location: req.body.location,
+
+                dateApplied: req.body.dateApplied,
+
+                status: req.body.status,
+
+                salary: req.body.salary,
+
+                interviewDate:
+                    req.body.interviewDate,
+
+                jobUrl:
+                    req.body.jobUrl,
+
+                notes:
+                    req.body.notes
+
+            });
+
+        await newApplication.save();
+
+        res.redirect("/dashboard");
+
+    }
+    catch (error) {
+
+        console.error(error);
+
+        res.send(
+            "Unable to save application."
+        );
+
+    }
+
+});
+
+
+//
+// VIEW APPLICATIONS
+//
+app.get("/applications", async (req, res) => {
+
+    if (!req.session.user) {
+
+        return res.redirect("/login");
+
+    }
+
+    const applications =
+        await Application.find({
+
+            userId:
+                req.session.user.id
+
+        });
+
+    res.render(
+        "applications",
+        {
+            applications
+        }
+    );
+
+});
+
+
+//
+// EDIT APPLICATION PAGE
+//
+app.get(
+"/edit/:id",
+
+async (req,res)=>{
+
+    if(!req.session.user){
+
+        return res.redirect("/login");
+
+    }
+
+    const application =
+        await Application.findById(
+            req.params.id
+        );
+
+    res.render(
+
+        "edit-application",
+
+        {
+            application
+        }
+
+    );
+
+});
+
+//
+// UPDATE APPLICATION
+//
+app.post(
+"/edit/:id",
+
+async (req,res)=>{
+
+    if(!req.session.user){
+
+        return res.redirect("/login");
+
+    }
+
+    await Application.findByIdAndUpdate(
+
+        req.params.id,
+
+        {
+
+            company:
+                req.body.company,
+
+            title:
+                req.body.title,
+
+            location:
+                req.body.location,
+
+            status:
+                req.body.status,
+
+            salary:
+                req.body.salary,
+
+            notes:
+                req.body.notes
+
+        }
+
+    );
+
+    res.redirect(
+        "/applications"
+    );
+
+});
+
+//
+// DELETE APPLICATION
+//
+app.get(
+"/delete/:id",
+
+async (req,res)=>{
+
+    if(!req.session.user){
+
+        return res.redirect("/login");
+
+    }
+
+    await Application.findByIdAndDelete(
+
+        req.params.id
+
+    );
+
+    res.redirect(
+        "/applications"
+    );
+
+});
+
+//
+// SEARCH APPLICATIONS
+//
+app.get(
+"/search",
+
+async (req,res)=>{
+
+    if(!req.session.user){
+
+        return res.redirect("/login");
+
+    }
+
+    const search =
+        req.query.q;
+
+    const applications =
+        await Application.find({
+
+            userId:
+                req.session.user.id,
+
+            company:{
+                $regex: search,
+                $options:"i"
+            }
+
+        });
+
+    res.render(
+
+        "applications",
+
+        {
+            applications
+        }
+
+    );
 
 });
 

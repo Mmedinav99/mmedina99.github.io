@@ -43,9 +43,88 @@
             <a class="navbar-brand"
                href="/">
 
-                Martin Medina
+                <img src="/images/logo.png"
+                    alt="Job Tracker Logo"
+                    class="site-logo">
+
 
             </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavigation"
+                    aria-controls="mainNavigation"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse"
+                 id="mainNavigation">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="/">
+
+                            Home
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="/add-application">
+
+                            Add Application
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="/applications">
+
+                            Applications
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="/contact">
+
+                            Feedback
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="/logout">
+
+                            Logout
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
 
         </div>
 
@@ -53,44 +132,334 @@
 
     <main class="content-panel">
 
-        <h1>User Dashboard</h1>
+        <h1>
 
-        <h3>
+            Welcome back,
+            <%= username %>!
 
-            Welcome to your dashboard,
-            <%= username %>
+        </h1>
 
-        </h3>
+        <p class="lead">
 
-        <p class="bio">
-
-            You are successfully authenticated and can access
-            protected content within the Job Application Tracker.
+            Track applications, monitor interviews,
+            review offers, and organize your entire
+            job search from one location.
 
         </p>
 
-        <div class="mt-4">
+        <!-- Statistics Cards -->
 
-            <a href="/logout"
-               class="btn btn-danger">
+        <div class="stats-row">
 
-                Logout
+            <div class="stat-card">
 
-            </a>
+                <div class="card text-center shadow-sm">
+
+                    <div class="card-body">
+
+                        <h6>📄 Total</h6>
+
+                        <h2>
+
+                            <%= totalApplications %>
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="card text-center shadow-sm">
+
+                    <div class="card-body">
+
+                        <h6>📨 Applied</h6>
+
+                        <h2>
+
+                            <%= applied %>
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="card text-center shadow-sm">
+
+                    <div class="card-body">
+
+                        <h6>🎯 Interviewing</h6>
+
+                        <h2>
+
+                            <%= interviewing %>
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="card text-center shadow-sm">
+
+                    <div class="card-body">
+
+                        <h6>✅ Offers</h6>
+
+                        <h2>
+
+                            <%= offers %>
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="card text-center shadow-sm">
+
+                    <div class="card-body">
+
+                        <h6>❌ Rejected</h6>
+
+                        <h2>
+
+                            <%= rejected %>
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
+
+        <!-- Quick Actions -->
+
+        <section class="mt-5">
+
+            <h2>
+
+                Quick Actions
+
+            </h2>
+
+            <div class="d-flex flex-wrap gap-3">
+
+                <a href="/add-application"
+                   class="btn btn-primary">
+
+                    + Add Application
+
+                </a>
+
+                <a href="/applications"
+                   class="btn btn-success">
+
+                    View Applications
+
+                </a>
+
+                <a href="/contact"
+                   class="btn btn-info">
+
+                    Send Feedback
+
+                </a>
+
+                <a href="/logout"
+                   class="btn btn-danger">
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Recent Applications -->
+
+        <section class="mt-5">
+
+            <h2>
+
+                Recent Applications
+
+            </h2>
+
+            <% if (!recentApplications || recentApplications.length === 0) { %>
+
+                <div class="alert alert-info">
+
+                    No applications have been added yet.
+
+                </div>
+
+            <% } else { %>
+
+                <table class="table table-striped table-hover">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Company</th>
+
+                            <th>Position</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <% recentApplications.forEach(app => { %>
+
+                        <tr>
+
+                            <td>
+
+                                <%= app.company %>
+
+                            </td>
+
+                            <td>
+
+                                <%= app.title %>
+
+                            </td>
+
+                            <td>
+
+                                <%= app.status %>
+
+                            </td>
+
+                        </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            <% } %>
+
+        </section>
+
+        <!-- Upcoming Interviews -->
+
+        <section class="mt-5">
+
+            <h2>
+
+                Upcoming Interviews
+
+            </h2>
+
+            <% if (!interviews || interviews.length === 0) { %>
+
+                <div class="alert alert-info">
+
+                    No interviews scheduled.
+
+                </div>
+
+            <% } else { %>
+
+                <table class="table table-striped table-hover">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Company</th>
+
+                            <th>Position</th>
+
+                            <th>Interview Date</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <% interviews.forEach(interview => { %>
+
+                        <tr>
+
+                            <td>
+
+                                <%= interview.company %>
+
+                            </td>
+
+                            <td>
+
+                                <%= interview.title %>
+
+                            </td>
+
+                            <td>
+
+                                <%= interview.interviewDate
+                                    ? interview.interviewDate.toDateString()
+                                    : "Not Scheduled" %>
+
+                            </td>
+
+                        </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            <% } %>
+
+        </section>
 
     </main>
 
     <footer id="site-footer">
 
         <p>
-            &copy; 2026 Martin Medina | CIS-515 | All Rights Reserved
+
+            &copy; 2026 Martin Medina |
+            CIS-515 |
+            All Rights Reserved
+
         </p>
 
     </footer>
 
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 

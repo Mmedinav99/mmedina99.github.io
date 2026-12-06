@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Job Application</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="/styles/styles.css">
+
+</head>
+
+<body>
+
+<div class="container-fluid container-md px-3 px-md-4">
+
+    <main class="content-panel">
+
+        <h1>Add Job Application</h1>
+
+        <form action="/add-application"
+              method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Company Name
+                </label>
+
+                <input type="text"
+                       name="company"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Job Title
+                </label>
+
+                <input type="text"
+                       name="title"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Location
+                </label>
+
+                <input type="text"
+                       name="location"
+                       class="form-control">
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Date Applied
+                </label>
+
+                <input type="date"
+                       name="dateApplied"
+                       class="form-control">
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Status
+                </label>
+
+                <select name="status"
+                        class="form-control">
+
+                    <option>Applied</option>
+                    <option>Interviewing</option>
+                    <option>Offer</option>
+                    <option>Rejected</option>
+
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Salary
+                </label>
+
+                <input type="text"
+                       name="salary"
+                       class="form-control">
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Job URL
+                </label>
+
+                <input type="url"
+                       name="jobUrl"
+                       class="form-control">
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Interview Date
+                </label>
+
+                <input type="date"
+                       name="interviewDate"
+                       class="form-control">
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Notes
+                </label>
+
+                <textarea name="notes"
+                          class="form-control"
+                          rows="5"></textarea>
+
+            </div>
+
+            <button class="btn btn-primary">
+
+                Save Application
+
+            </button>
+
+        </form>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
