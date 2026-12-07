@@ -441,13 +441,15 @@ h3,
 
 .site-logo {
 
-    height: 55px;
+ height: 60px;
 
-    width: auto;
+ width: auto;
 
-    display: block;
+ display: block;
 
-    transition: transform .25s ease;
+ object-fit: contain;
+
+ transition: transform .25s ease;
 
 }
 
@@ -701,6 +703,14 @@ h3,
     font-size: .95rem;
 
     font-weight: 700;
+
+    transition: transform .2s ease;
+
+}
+
+.badge:hover {
+
+ transform: scale(1.05);
 
 }
 
