@@ -194,6 +194,7 @@ button:focus-visible {
     white-space: normal;
 }
 
+
 .btn-primary {
     --bs-btn-bg: #0284c7;
     --bs-btn-border-color: #0284c7;
@@ -234,6 +235,9 @@ form {
     background-color: #020617;
     border: 1px solid #475569;
     border-radius: 6px;
+    transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
 }
 
 .form-control:focus {
@@ -368,7 +372,7 @@ dl dd {
    USABILITY & UI IMPROVEMENTS
    ================================================== */
 
-/* Better readability */
+/* Typography */
 
 body {
 
@@ -380,8 +384,6 @@ body {
 
 }
 
-/* Keep futuristic headings */
-
 h1,
 h2,
 h3,
@@ -391,15 +393,20 @@ h3,
 
 }
 
-/* More spacing inside panels */
+/* Content */
 
 .content-panel {
 
     padding: 40px;
 
+    animation: fadeIn .4s ease;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.35);
+
 }
 
-/* Better navigation feedback */
+/* Navigation */
 
 .site-navbar .nav-link {
 
@@ -407,20 +414,50 @@ h3,
 
     border-radius: 8px;
 
-    transition: all 0.25s ease;
+    transition: all .25s ease;
 
 }
 
 .site-navbar .nav-link:hover,
 .site-navbar .nav-link:focus {
 
-    background-color: rgba(56, 189, 248, 0.15);
+    background-color: rgba(56,189,248,.15);
 
     transform: translateY(-2px);
 
 }
 
-/* Buttons look like buttons */
+/* Logo */
+
+.navbar-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0;
+
+}
+
+.site-logo {
+
+    height: 55px;
+
+    width: auto;
+
+    display: block;
+
+    transition: transform .25s ease;
+
+}
+
+.site-logo:hover {
+
+    transform: scale(1.05);
+
+}
+
+/* Buttons */
 
 .btn {
 
@@ -430,10 +467,10 @@ h3,
 
     padding: 10px 22px;
 
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: all .25s ease;
 
-    transition: all 0.25s ease;
+    box-shadow:
+        0 4px 12px rgba(0,0,0,.25);
 
 }
 
@@ -442,28 +479,66 @@ h3,
     transform: translateY(-3px);
 
     box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.35);
+        0 8px 20px rgba(0,0,0,.35);
 
 }
 
-.btn:focus {
+.btn-primary,
+.btn-success,
+.btn-info,
+.btn-danger {
 
-    box-shadow:
-        0 0 0 4px rgba(56, 189, 248, 0.4);
+    min-width: 180px;
 
 }
 
-/* Dashboard cards */
+/* Dashboard Cards */
+
+.stats-row {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-top: 30px;
+
+}
+
+.stat-card {
+
+    flex: 1 1 200px;
+
+    max-width: 250px;
+
+}
+
+.stat-card .card {
+
+    min-height: 160px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+}
 
 .card {
 
-    border: 2px solid #38bdf8;
-
     border-radius: 16px;
 
-    background-color: #ffffff;
+    background-color: #f8fafc;
 
-    transition: all 0.3s ease;
+    color: #0f172a;
+
+    transition: .3s ease;
 
 }
 
@@ -472,7 +547,7 @@ h3,
     transform: translateY(-5px);
 
     box-shadow:
-        0 12px 30px rgba(56, 189, 248, 0.25);
+        0 12px 30px rgba(56,189,248,.25);
 
 }
 
@@ -480,96 +555,156 @@ h3,
 
     color: #38bdf8;
 
+    font-size: 2.8rem;
+
+    font-weight: 800;
+
+}
+
+.card h6 {
+
+    font-size: .95rem;
+
     font-weight: 700;
 
-}
+    text-transform: uppercase;
 
-/* Better dashboard sections */
-
-section {
-
-    border-left: 4px solid #38bdf8;
-
-    border-radius: 10px;
-
-    transition: all 0.25s ease;
+    letter-spacing: .6px;
 
 }
 
-section:hover {
+/* Card Colors */
 
-    border-left-color: #7dd3fc;
+.total-card {
+
+    border: 2px solid #38bdf8;
 
 }
 
-/* Better tables */
+.applied-card {
+
+    border: 2px solid #0284c7;
+
+}
+
+.interview-card {
+
+    border: 2px solid #f59e0b;
+
+}
+
+.offer-card {
+
+    border: 2px solid #10b981;
+
+}
+
+.rejected-card {
+
+    border: 2px solid #ef4444;
+
+}
+
+.total-card:hover {
+
+ border-color: #7dd3fc;
+
+}
+
+.applied-card:hover {
+
+ border-color: #38bdf8;
+
+}
+
+.interview-card:hover {
+
+ border-color: #fbbf24;
+
+}
+
+.offer-card:hover {
+
+ border-color: #34d399;
+
+}
+
+.rejected-card:hover {
+
+ border-color: #f87171;
+
+}
+
+/* Dashboard Text */
+
+.dashboard-subtitle {
+
+    text-align: center;
+
+    color: #cbd5e1;
+
+    font-size: 1.1rem;
+
+    max-width: 700px;
+
+    margin: 0 auto 2rem;
+
+}
+
+/* Tables */
 
 .table {
 
- background-color: white;
+    background: white;
 
- border-radius: 12px;
+    border-radius: 16px;
 
- overflow: hidden;
+    overflow: hidden;
 
- margin-bottom: 0;
-
- box-shadow:
- 0 4px 12px rgba(0,0,0,.2);
+    box-shadow:
+        0 4px 12px rgba(0,0,0,.2);
 
 }
 
 .table thead {
 
-    background-color: #0284c7;
+    background: #0284c7;
 
     color: white;
+
+}
+
+.table th,
+.table td {
+
+    padding: 14px;
+
+    vertical-align: middle;
 
 }
 
 .table tbody tr:hover {
 
     background-color:
-        rgba(56, 189, 248, 0.08);
+        rgba(56,189,248,.08);
 
 }
 
-/* Status badges */
+/* Status Badges */
 
 .badge {
 
- padding: 10px 16px;
+    padding: 10px 18px;
 
- border-radius: 20px;
+    border-radius: 25px;
 
- font-size: 0.9rem;
+    font-size: .95rem;
 
- font-weight: 700;
-
- letter-spacing: .3px;
+    font-weight: 700;
 
 }
 
-/* Quick Action Buttons */
-
-.btn-primary,
-.btn-success,
-.btn-info,
-.btn-danger {
-
- min-width: 180px;
-
-}
-
-.d-flex.gap-3 .btn {
-
-    min-width: 180px;
-
-    text-align: center;
-
-}
-
-/* Better forms */
+/* Forms */
 
 .form-control {
 
@@ -583,62 +718,25 @@ section:hover {
 
 }
 
-/* Dashboard lead text */
+/* Sections */
 
-.lead {
+section {
 
-    color: #dbeafe;
+    border-left: 4px solid #38bdf8;
 
-    text-align: center;
+    border-radius: 10px;
 
-    font-size: 1.15rem;
-
-    margin-bottom: 2rem;
+    transition: all .25s ease;
 
 }
 
-/* Statistics card labels */
+section:hover {
 
-.card h6 {
-
-    font-weight: 700;
-
-    color: #1e293b;
+    border-left-color: #7dd3fc;
 
 }
 
-/* Improve table readability */
-
-.table td,
-.table th {
-
-    vertical-align: middle;
-
-}
-
-/* Nice hover effect for application rows */
-
-.table tbody tr {
-
-    transition: all 0.2s ease;
-
-}
-
-/* Improve action buttons in tables */
-
-.btn-sm {
-
-    min-width: 80px;
-
-}
-
-/* Dashboard animations */
-
-.content-panel {
-
-    animation: fadeIn 0.4s ease;
-
-}
+/* Animation */
 
 @keyframes fadeIn {
 
@@ -657,119 +755,5 @@ section:hover {
         transform: translateY(0);
 
     }
-
-}
-
-/* Dashboard Statistics Layout */
-
-.stats-row {
-
- display: grid;
-
- grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-
- gap: 20px;
-
- margin-top: 25px;
-
-}
-
-.stat-card {
-
- min-width: 0;
-
-}
-
-.stat-card .card {
-
- height: 100%;
-
- min-height: 150px;
-
- display: flex;
-
- justify-content: center;
-
- align-items: center;
-
-}
-
-/* Cards Look */
-
-.stat-card .card {
-
-    height: 100%;
-
-}
-
-.card h2 {
-
- color: #38bdf8;
-
- font-weight: 700;
-
-}
-
-.card h2 {
-
- font-size: 2.5rem;
-
- margin-top: 10px;
-
-}
-
-.card h6 {
-
- font-size: 1rem;
-
- letter-spacing: 0.5px;
-
- text-transform: uppercase;
-
-}
-
-/* Dashboard Subtitle */
-
-.dashboard-subtitle {
-
- text-align: center;
-
- color: #dbeafe;
-
- font-size: 1.15rem;
-
- margin-bottom: 2rem;
-
- max-width: 800px;
-
- margin-left: auto;
-
- margin-right: auto;
-
-}
-
-
-/* Logo */
-
-.site-logo {
-
- height: 60px;
-
- width: auto;
-
- transition: transform .25s ease;
-
-}
-
-.site-logo:hover {
-
-    transform: scale(1.05);
-
-}
-
-.content-panel {
-
- box-shadow:
- 0 10px 30px rgba(0,0,0,.35);
 
 }
