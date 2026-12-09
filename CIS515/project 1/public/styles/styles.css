@@ -802,3 +802,29 @@ section:hover {
     }
 
 }
+
+/* =========================
+   Mobile Support Buttons
+   ========================= */
+
+.mobile-support {
+
+    display: none;
+
+}
+
+@media (max-width: 768px) {
+
+    .mobile-support {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 12px;
+
+        margin-top: 20px;
+
+    }
+
+}
