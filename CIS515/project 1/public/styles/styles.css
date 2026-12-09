@@ -512,11 +512,28 @@ h3,
 
 .stat-card {
 
-    flex: 1 1 200px;
+    width: 100%;
 
-    max-width: 250px;
+    max-width: 220px;
 
 }
+
+@media (max-width: 576px) {
+
+    .stats-row {
+
+        gap: 12px;
+
+    }
+
+    .stat-card {
+
+        max-width: 100%;
+
+    }
+
+}
+
 
 .stat-card .card {
 
@@ -763,6 +780,24 @@ section:hover {
         opacity: 1;
 
         transform: translateY(0);
+
+    }
+
+}
+
+.table-responsive {
+
+    overflow-x: auto;
+
+    border-radius: 16px;
+
+}
+
+@media (max-width: 576px) {
+
+    .table {
+
+        min-width: 800px;
 
     }
 
