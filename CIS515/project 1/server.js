@@ -44,7 +44,9 @@ app.use(
 
 // Middleware
 app.use(express.urlencoded({ extended: true }));
+
 app.use(express.static("public"));
+
 app.use((req, res, next) => {
 
     res.locals.user = req.session.user;
